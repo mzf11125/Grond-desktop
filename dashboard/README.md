@@ -19,12 +19,19 @@ Quick check: `curl -sS http://127.0.0.1:8000/` should return JSON with `"service
 ## Setup
 
 ```bash
-cd examples/company-research-ui
+cd dashboard
 cp .env.example .env.local
 # NEXT_PUBLIC_GROND_API_URL must match where the browser reaches the API (default http://127.0.0.1:8000).
 # Either http://127.0.0.1:8000 or http://localhost:8000 is fine locally; keep host/port aligned with uvicorn --host/--port.
-npm install
-npm run dev
+pnpm install
+pnpm run dev
+```
+
+### Desktop app
+
+```bash
+pnpm install
+pnpm run dev:electron
 ```
 
 Open [http://localhost:3000](http://localhost:3000) (Intel). **Datasheet enrichment** (Tavily-style CSV prep for [tavily-sheets](https://github.com/tavily-ai/tavily-sheets)): [http://localhost:3000/datasheet](http://localhost:3000/datasheet).

@@ -37,4 +37,3 @@ Short, factual description of how Grond gates **active** probes today. **Not RBA
 - `src/api/main.py` — lifespan DB merge, `POST /api/v1/admin/active-scan-authorizations`
 - `src/core/config.py` — `grond_authorized_scan_targets`, `grond_active_scan_auth_from_db`, `grond_authorization_admin_key`, `grond_dev_bypass_nmap_hitl`, etc.
 - `orchestration/src/agents/osint-orchestrator.ts`, `openrouter-osint-agent.ts` — `allow_active_scan`, `authorization_ref`
-- `.cursor/rules/security-ethics.mdc` — ethical and legal guardrails for scanning

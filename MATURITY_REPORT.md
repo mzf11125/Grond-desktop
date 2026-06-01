@@ -15,7 +15,7 @@ Grond is a well-structured hybrid TypeScript + Python OSINT platform with strong
 
 ### Top 3 Strengths:
 1. **Comprehensive Audit Logging** — Structured audit trail via structlog with 11 event types, all tool calls logged with full context (`src/core/audit.py`)
-2. **Strong Documentation** — Excellent README with architecture diagram, inline docstrings, agent definitions, and environment examples (`README.md`, `AGENTS.md`)
+2. **Strong Documentation** — Excellent README with architecture diagram, inline docstrings, agent definitions, and environment examples (`README.md`)
 3. **Evidence Model Design** — Sophisticated 4-component confidence formula, provenance tracking, and claim type taxonomy (`src/models/evidence.py`)
 
 ### Top 3 Critical Gaps:
@@ -126,14 +126,14 @@ Grond is a well-structured hybrid TypeScript + Python OSINT platform with strong
 ### 6. DOCUMENTATION — Satisfactory (3/4)
 
 **Rating**: Satisfactory  
-**Analyzed**: `README.md` (113 lines), `AGENTS.md` (30+ lines), `src/**/*.py` docstrings
+**Analyzed**: `README.md` (113 lines), `src/**/*.py` docstrings
 
 **Findings**:
 - ✅ **Excellent README**: Architecture diagram, tech stack table, quick start guide, legal/ethics section
 - ✅ **Inline documentation**: Every Python file has module docstring, classes have docstrings
 - ✅ **Agent definitions**: 5 agent markdown files in `agents/` with responsibilities table
 - ✅ **Configuration docs**: `.env.example` with descriptions for every variable
-- ✅ **Cursor rules**: 4 `.cursor/rules/*.mdc` files for project conventions, security/ethics, OSINT tools, agent behavior
+- ✅ **Documentation**: README and in-repo docs for project conventions, security/ethics, OSINT tools, agent behavior
 
 **Gaps**:
 - ⚠️ **No formal specifications**: Beyond docstrings, no dedicated spec documents
@@ -250,7 +250,6 @@ Grond is a well-structured hybrid TypeScript + Python OSINT platform with strong
 | `src/pipeline/collector.py` | 237 | Pipeline orchestration, concurrent collection |
 | `orchestration/src/agents/osint-orchestrator.ts` | 706 | TypeScript agent, tool schemas |
 | `README.md` | 113 | Project documentation |
-| `AGENTS.md` | 30+ | Agent conventions, architecture summary |
 | `tests/test_tools.py` | 334 | Tool adapter tests |
 | `tests/test_evidence.py` | 64 | Evidence model tests |
 

@@ -15,8 +15,14 @@ htmlcov/
 *.log
 node_modules/
 .next/
-# Accidental npm lock in examples/ confuses Next (multiple lockfiles)
-examples/package-lock.json
+# Accidental npm lock in dashboard/ confuses Next (multiple lockfiles)
+dashboard/package-lock.json
+
+# Dashboard build artifacts
+dashboard/.next/
+dashboard/out/
+dashboard/dist-electron/
+dashboard/release/
 
 # Accidental research / dump files — never commit OSINT intel
 OSINT*.md

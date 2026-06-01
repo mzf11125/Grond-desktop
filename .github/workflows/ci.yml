@@ -1,4 +1,4 @@
-# Root CI: Python (ruff + pytest) and example Next.js dashboard build.
+# Root CI: Python (ruff + pytest) and dashboard build.
 name: CI
 
 on:
@@ -53,21 +53,25 @@ jobs:
       - name: Pytest
         run: uv run pytest
 
-  examples-grond-dashboard:
+  dashboard:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: examples/grond-dashboard
+        working-directory: dashboard
     steps:
       - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: examples/grond-dashboard/package-lock.json
+          cache: pnpm
+          cache-dependency-path: dashboard/pnpm-lock.yaml
 
       - name: Install and build
         run: |
-          npm ci
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build

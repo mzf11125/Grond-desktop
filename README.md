@@ -22,7 +22,7 @@
 
 - **Python (`src/`)** — [FastAPI](https://fastapi.tiangolo.com/) service, tool adapters (Shodan, Tavily, optional X/Twitter, SEC EDGAR, metadata helpers, and more), and a **collect → enrich → verify → report** pipeline ([LangGraph](https://langchain-ai.github.io/langgraph/)–backed orchestration in `src/core/orchestrator.py`). Outputs are modeled as **evidence with provenance**, not unconstrained LLM invention.
 - **TypeScript (`orchestration/`)** — Agentic loops via **Claude Agent SDK** or **OpenRouter**, HTTP clients into the same FastAPI surface, optional **BullMQ** workers, and **Neo4j** helpers for graph-oriented workflows.
-- **Example UIs** — Next.js analyst console and supplementary examples under `examples/`.
+- **Electron desktop app** — Cross-platform desktop wrapper (`dashboard/`) for the analyst console.
 
 Passive collection respects provider terms and rate limits. **Active probing** (e.g. Nmap) is gated by explicit authorization and human-in-the-loop flags—see [Security & ethics](#security--ethics) and [`docs/security-authorization.md`](docs/security-authorization.md).
 
@@ -80,7 +80,7 @@ At a high level, analysts or automation hit the **FastAPI** surface; the Python 
 ```mermaid
 flowchart LR
   subgraph clients [Clients]
-    UI[Next.js examples]
+    UI[Dashboard]
     AgentTS[TS agents / BullMQ]
     HTTP[HTTP clients]
   end
@@ -119,10 +119,8 @@ flowchart LR
 | `src/pipeline/` | Collector, enricher, verifier, reporter stages |
 | `src/models/` | Pydantic evidence and report models |
 | `orchestration/` | TypeScript agents, BullMQ job helpers, graph client, tool wrappers |
-| `examples/grond-dashboard/` | Primary analyst-oriented Next.js UI |
-| `examples/company-research-ui/` | Additional Tavily/company-style example (see its README) |
+| `dashboard/` | Electron + Next.js analyst desktop app |
 | `agents/` | Markdown agent prompts / playbooks for use in Cursor or other IDEs |
-| `.cursor/rules/` | Project and security guardrails for AI-assisted development |
 | `docs/` | Operational notes (authorization, incident response) |
 | `recon/` | Optional **local** build scripts for Nmap/Ncrack/Npcap upstream trees (sources are gitignored; see `recon/README.md`) |
 
@@ -136,7 +134,7 @@ Grond ships with a detailed [MATURITY_REPORT.md](MATURITY_REPORT.md) that tracks
 | Pipeline (`src/pipeline/`) | **Stable / Beta** | Core collect→enrich→verify→report stages stable; new flows in Beta. |
 | OSINT tools (`src/tools/`) | **Mixed** | Shodan, Tavily, stego hardened; Twitter, harvester, metadata experimental. |
 | TS orchestration (`orchestration/`) | **Beta** | Interfaces may change as agents evolve; treat API contract as stable. |
-| Analyst dashboard (`examples/grond-dashboard/`) | **Beta** | Good for demos; UI routes may move. |
+| Analyst dashboard (`dashboard/`) | **Beta** | Good for demos; UI routes may move. |
 
 If building on Grond for production: start with the **FastAPI surface + stable tools**; treat Beta/Experimental components as opt-in.
 
@@ -186,11 +184,11 @@ npm run dev
 For showing Grond to stakeholders end-to-end:
 
 ```bash
-cd examples/grond-dashboard
+cd dashboard
 cp .env.example .env.local
 # Set NEXT_PUBLIC_GROND_API_URL=http://127.0.0.1:8000 (or your deployed API URL)
-npm ci
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 This gives an **analyst console** (Intel / Recon / Datasheet tabs) without needing the TypeScript orchestration layer to be fully wired in. Ensure `CORS_ORIGINS` on the API side includes your dashboard origin.
@@ -266,14 +264,19 @@ The orchestration package drives **`POST /api/v1/scan`** and tool routes, option
 ### Analyst dashboard (recommended)
 
 ```bash
-cd examples/grond-dashboard
+cd dashboard
 cp .env.example .env.local
 # Set NEXT_PUBLIC_GROND_API_URL to where the browser reaches the API (e.g. http://127.0.0.1:8000)
-npm ci
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
-Ensure `CORS_ORIGINS` on the API includes your dev origin (e.g. `http://localhost:3000`). See [`examples/grond-dashboard/README.md`](examples/grond-dashboard/README.md) for build notes.
+To run as a desktop app:
+```bash
+pnpm run dev:electron
+```
+
+Ensure `CORS_ORIGINS` on the API includes your dev origin (e.g. `http://localhost:3000`). See [`dashboard/README.md`](dashboard/README.md) for build notes.
 
 **Dashboard tabs:**
 
@@ -285,7 +288,7 @@ Ensure `CORS_ORIGINS` on the API includes your dev origin (e.g. `http://localhos
 
 ### Company research UI
 
-Additional example under `examples/company-research-ui/` — follow that directory's README for Tavily-oriented flows.
+The dashboard includes company research and datasheet enrichment tabs. Use the Intel, Recon, and Datasheet views to run OSINT investigations, structured tool scans, and bulk entity enrichment.
 
 ## Active scans & authorization
 
@@ -334,24 +337,22 @@ uv run ruff check .
 uv run pytest
 ```
 
-Continuous integration (`.github/workflows/ci.yml`) runs **pytest** and builds **`examples/grond-dashboard`** on pushes and pull requests.
+Continuous integration (`.github/workflows/ci.yml`) runs **pytest** and builds **`dashboard`** on pushes and pull requests.
 
 ## Documentation & agent guidance
 
 | Resource | Purpose |
 |----------|---------|
-| [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) | Maintainer-oriented map and conventions |
 | [`docs/security-authorization.md`](docs/security-authorization.md) | Authorization model and admin endpoints |
 | [`docs/incident-response.md`](docs/incident-response.md) | Incident checklist |
 | [`agents/`](agents/) | OSINT and reporting agent playbooks |
-| [`.cursor/rules/`](.cursor/rules/) | IDE agent rules (ethics, core architecture, Twitter OSINT patterns) |
 
 ## Security & ethics
 
 - **Passive OSINT** (e.g. Shodan, public web search) must still comply with provider terms and applicable law.
 - **Active scanning** requires **explicit authorization**; do not bypass audit or throttle controls.
 - **PII** and sensitive findings require appropriate legal basis, retention, and analyst review.
-- Details: [`.cursor/rules/security-ethics.mdc`](.cursor/rules/security-ethics.mdc) and [`docs/security-authorization.md`](docs/security-authorization.md).
+- Details: [`docs/security-authorization.md`](docs/security-authorization.md).
 
 ## Logo assets
 
